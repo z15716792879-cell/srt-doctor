@@ -18,6 +18,8 @@ pub fn fix_cues(Array[Cue]) -> Array[Cue]
 
 pub fn format_timestamp(Int32) -> String
 
+pub fn options_preset(String) -> Options
+
 pub fn parse_srt(String) -> Array[Cue]
 
 pub fn parse_timestamp(String) -> Int32?

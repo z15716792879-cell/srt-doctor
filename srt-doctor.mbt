@@ -75,6 +75,19 @@ pub fn default_options() -> Options {
 }
 
 ///|
+/// CPS 阈值预设：不同语言与受众的阅读速度差异很大，
+/// 中文信息密度高、常用上限较低；英文按字符计、上限较高；
+/// 儿童内容需要更慢的节奏。
+pub fn options_preset(name : String) -> Options {
+  match name {
+    "zh" => { max_cps: 20, min_gap_ms: 80, }
+    "en" => { max_cps: 42, min_gap_ms: 80, }
+    "kids" => { max_cps: 12, min_gap_ms: 120, }
+    _ => default_options()
+  }
+}
+
+///|
 /// 解析无符号整数，空串或含非数字字符时返回 None。
 fn parse_uint(s : String) -> Int32? {
   if s.is_empty() {
@@ -186,7 +199,13 @@ fn join_lines(lines : Array[String]) -> String {
 /// 解析 SRT 全文，返回字幕数组与解析问题数组。
 /// 容错策略：坏块记为 ParseError 并跳过，不中断整份文件。
 fn parse_blocks(content : String) -> (Array[Cue], Array[Issue]) {
-  let normalized = content.replace_all(old="\r\n", new="\n")
+  // 去掉文件头 BOM（\uFEFF），否则首行序号会被误判为坏块。
+  let body = if content.has_prefix("\u{FEFF}") {
+    content[1:].to_owned()
+  } else {
+    content
+  }
+  let normalized = body.replace_all(old="\r\n", new="\n")
   let lines : Array[String] = []
   for line in normalized.split("\n") {
     lines.push(line.to_owned())
