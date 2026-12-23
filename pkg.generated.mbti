@@ -1,0 +1,75 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zoe/srt-doctor"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn check_cues(Array[Cue], Options) -> Report
+
+pub fn check_srt(String, Options) -> Report
+
+pub fn cps_x10(Cue) -> Int32
+
+pub fn default_options() -> Options
+
+pub fn fix_cues(Array[Cue]) -> Array[Cue]
+
+pub fn format_timestamp(Int32) -> String
+
+pub fn parse_srt(String) -> Array[Cue]
+
+pub fn parse_timestamp(String) -> Int32?
+
+pub fn render_report(Report) -> String
+
+pub fn render_srt(Array[Cue]) -> String
+
+pub fn visible_char_count(String) -> Int32
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Cue {
+  index : Int32
+  start_ms : Int32
+  end_ms : Int32
+  text : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Issue {
+  cue_index : Int32
+  kind : IssueKind
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum IssueKind {
+  ParseError
+  InvalidDuration
+  EmptyText
+  OutOfOrder
+  Overlap
+  GapTooSmall
+  HighCps
+}
+pub fn IssueKind::name(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Options {
+  max_cps : Int32
+  min_gap_ms : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Report {
+  cue_count : Int32
+  issues : Array[Issue]
+}
+
+// Type aliases
+
+// Traits
