@@ -100,3 +100,27 @@ test "健康字幕质检通过且报告可读" {
   assert_true(report.issues.is_empty())
   assert_true(@srt-doctor.render_report(report).contains("质检通过"))
 }
+
+///|
+test "options_preset 分语言与受众阈值" {
+  assert_eq(@srt-doctor.options_preset("zh").max_cps, 20)
+  assert_eq(@srt-doctor.options_preset("en").max_cps, 42)
+  assert_eq(@srt-doctor.options_preset("kids").max_cps, 12)
+  assert_eq(@srt-doctor.options_preset("kids").min_gap_ms, 120)
+  assert_eq(
+    @srt-doctor.options_preset("unknown"),
+    @srt-doctor.default_options(),
+  )
+}
+
+///|
+test "parse_srt 兼容 BOM 头与空文件" {
+  let with_bom = "\u{FEFF}1\n00:00:01,000 --> 00:00:02,000\n带 BOM 的字幕\n"
+  let cues = @srt-doctor.parse_srt(with_bom)
+  assert_eq(cues.length(), 1)
+  assert_eq(cues[0].text, "带 BOM 的字幕")
+  assert_eq(@srt-doctor.parse_srt("").length(), 0)
+  let report = @srt-doctor.check_srt("", @srt-doctor.default_options())
+  assert_eq(report.cue_count, 0)
+  assert_eq(report.issues.length(), 0)
+}
