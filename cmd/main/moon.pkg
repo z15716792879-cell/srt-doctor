@@ -1,0 +1,5 @@
+import {
+  "zoe/srt-doctor" @lib,
+}
+
+pkgtype(kind: "executable")
