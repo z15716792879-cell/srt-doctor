@@ -145,3 +145,4 @@ MIT，见 [LICENSE](LICENSE)。
 
 字幕医生已入驻爱发电：https://afdian.com/a/srt-doctor
 免费在线字幕工具与人工字幕质检服务（¥29起，拍下后私信发送SRT文件，24小时交付）。
+在线免费工具：https://srt-doctor-dq6tqfd1.edgeone.dev/ （字幕医生：SRT质检修复、SRT/VTT互转、时间轴平移、双语合并、提取纯文本）
