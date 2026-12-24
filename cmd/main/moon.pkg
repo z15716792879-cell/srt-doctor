@@ -1,5 +1,5 @@
 import {
-  "zoe/srt-doctor" @lib,
+  "z15716792879-cell/srt-doctor" @lib,
 }
 
 pkgtype(kind: "executable")
