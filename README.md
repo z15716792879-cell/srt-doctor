@@ -139,3 +139,9 @@ moon test
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。
+
+
+## 支持与人工服务
+
+字幕医生已入驻爱发电：https://afdian.com/a/srt-doctor
+免费在线字幕工具与人工字幕质检服务（¥29起，拍下后私信发送SRT文件，24小时交付）。
