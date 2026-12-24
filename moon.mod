@@ -9,7 +9,7 @@
 //   "moonbitlang/x@0.4.6",
 // }
 
-name = "zoe/srt-doctor"
+name = "z15716792879-cell/srt-doctor"
 
 version = "0.1.0"
 
