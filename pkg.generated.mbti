@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "zoe/srt-doctor"
+package "z15716792879-cell/srt-doctor"
 
 import {
   "moonbitlang/core/debug",
